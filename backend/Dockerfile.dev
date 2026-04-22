@@ -1,0 +1,20 @@
+# Usamos una versión ligera de Node.js
+FROM node:18-alpine
+
+# Instalamos nodemon globalmente para que el server se reinicie solo al cambiar código
+RUN npm install -g nodemon
+
+WORKDIR /home/app
+
+# Copiamos archivos de dependencias
+COPY package*.json ./
+
+RUN npm install
+
+# Copiamos el resto del código
+COPY . .
+
+EXPOSE 3000
+
+# Comando para iniciar en modo desarrollo
+CMD ["nodemon", "index.js"]
